@@ -1,0 +1,13 @@
+services:
+  volume-maker:
+    image: filebrowser/filebrowser:v2.63.21
+    command: ["--noauth"]
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    volumes:
+      - data:/srv
+
+volumes:
+  data:
+    name: ${VOLUME_NAME:?VOLUME_NAME must be set}
