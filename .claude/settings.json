@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(ls*)",
+      "Bash(find *)",
+      "Bash(pwd)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git remote -v)",
+      "Bash(docker ps*)",
+      "Bash(docker images*)",
+      "Bash(docker volume ls*)",
+      "Bash(docker volume inspect*)",
+      "Bash(docker inspect*)",
+      "Bash(docker version*)",
+      "Bash(docker compose config*)",
+      "Bash(docker compose ps*)",
+      "Bash(hadolint *)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh issue view*)",
+      "Bash(gh issue list*)",
+      "Bash(gh repo view*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(docker volume rm*)",
+      "Bash(docker volume prune*)",
+      "Bash(docker system prune*)",
+      "Bash(docker rm*)",
+      "Bash(docker rmi*)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  }
+}
