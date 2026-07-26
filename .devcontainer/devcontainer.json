@@ -1,0 +1,58 @@
+{
+  "name": "docker-dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    // Full Docker daemon inside the container — build/run/compose in isolation
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "dockerDashComposeVersion": "v2"
+    },
+    // GitHub CLI — `gh` for auth, PRs, releases, repo ops (git itself is in the base image)
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-azuretools.vscode-containers",
+        "exiasr.hadolint",
+        "redhat.vscode-yaml",
+        "github.vscode-pull-request-github",
+        "eamodio.gitlens",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "hadolint.hadolintPath": "/usr/local/bin/hadolint",
+        "[dockerfile]": {
+          "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+        },
+        "yaml.schemas": {
+          "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": [
+            "**/compose.y*ml",
+            "**/docker-compose*.y*ml"
+          ]
+        }
+      }
+    }
+  },
+
+  // Persist Claude Code auth across rebuilds so you sign in once
+  "mounts": [
+    "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "remoteEnv": {
+    // Native installer drops the binary in ~/.local/bin — put it on PATH
+    "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}"
+  },
+  "remoteUser": "vscode",
+
+  // Native Claude Code install (no Node.js) + hadolint linter binary
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo wget -qO /usr/local/bin/hadolint https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64 && sudo chmod +x /usr/local/bin/hadolint && docker --version"
+}
