@@ -1,6 +1,6 @@
 {
   "name": "docker-dev",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
 
   "features": {
     // Full Docker daemon inside the container — build/run/compose in isolation
@@ -54,5 +54,5 @@
   "remoteUser": "vscode",
 
   // Native Claude Code install (no Node.js) + hadolint linter binary
-  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo wget -qO /usr/local/bin/hadolint https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64 && sudo chmod +x /usr/local/bin/hadolint && docker --version"
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude && curl -fsSL https://claude.ai/install.sh | bash && sudo wget -qO /usr/local/bin/hadolint https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64 && sudo chmod +x /usr/local/bin/hadolint && docker --version"
 }
