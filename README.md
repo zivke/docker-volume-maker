@@ -32,3 +32,18 @@ stack, done — the volume survives because Compose only manages the
   auth disabled. Don't reuse this container long-term — it's meant to be
   created, used, and deleted per volume.
 - No auth and no TLS — only deploy this on a trusted network.
+- Runs with `network_mode: host` instead of a published `ports:` mapping.
+  This is required on umbrelOS: Portainer there runs its own
+  Docker-in-Docker engine that writes NAT rules to iptables-legacy while the
+  host's actual forwarding path is nftables, so published ports silently
+  never reach the LAN (curl from the Umbrel host itself still works, but
+  that's not evidence the port is reachable externally — those connections
+  never go through NAT). Host networking needs no NAT rule and sidesteps the
+  split.
+  - Trade-off: no port-collision protection — the container can bind any
+    port on the Umbrel host, colliding with other apps present or future.
+    Pick a high, uncommon `PORT` and note it somewhere as claimed.
+  - Verify after deploying:
+    `sudo ss -tlnp | grep :<port>` on the Umbrel host should show the port
+    bound directly by filebrowser (not `docker-proxy` — there is no proxy
+    in host-networking mode).
