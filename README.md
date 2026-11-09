@@ -47,3 +47,7 @@ stack, done — the volume survives because Compose only manages the
     `sudo ss -tlnp | grep :<port>` on the Umbrel host should show the port
     bound directly by filebrowser (not `docker-proxy` — there is no proxy
     in host-networking mode).
+
+## Donations
+
+[DONATE NOW!](https://github.com/zivke/.github/blob/main/DONATE.md)
